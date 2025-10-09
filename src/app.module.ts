@@ -1,15 +1,20 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
+import { CommonModule } from './common/common.module';
 import appConfig from './config/app.config';
 import databaseConfig from './config/database.config';
 import { validate } from './config/env.validation';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
+import { ProducersModule } from './producers/producers.module';
+import { UsersModule } from './users/users.module';
+import { EventsModule } from './events/events.module';
 
 const isTestEnv = process.env.NODE_ENV === 'test';
 
 const imports = [
+  CommonModule,
   ConfigModule.forRoot({
     isGlobal: true,
     envFilePath: ['.env'],
@@ -35,6 +40,9 @@ const imports = [
         }),
       ]
     : []),
+  ProducersModule,
+  UsersModule,
+  EventsModule,
 ];
 
 @Module({
